@@ -1,9 +1,8 @@
-# Array Helper
 Provides extension methods for arrays to perform operations such as foreach with index, shuffle, swap, min, and max.
 
 ---
-## delegate
-### DoSomethingAction\<T>
+# delegate
+## DoSomethingAction\<T>
     public delegate void DoSomethingAction<T>(ref T item, params int[] index)
 Represents a method that performs an action on an element within a collection,
 providing both the element and its corresponding indices.
@@ -19,8 +18,8 @@ providing both the element and its corresponding indices.
 | item | A reference to the element on which the action is performed. |
 | index | The indices that represent the position of the element within the collection. For multi-dimensional arrays, all indices are provided as a params array. |
 
-## Function 
-### Foreach\<T>
+# Function 
+## Foreach\<T>
     public static void Foreach<T>(this T[] array, DoSomethingAction<T> action)
     public static void Foreach<T>(this T[] array, DoSomethingAction<T> action, int min, int max)
     public static void Foreach<T>(this T[,] array, DoSomethingAction<T> action)
@@ -51,7 +50,7 @@ Iterates through an array with index.
 | maxz | The ending index for the third dimension (excludes). |
 
 ---
-### Shuffle\<T>
+## Shuffle\<T>
     public static void Shuffle<T>(this T[] array)
     public static void Shuffle<T>(this T[,] array) 
     public static void Shuffle<T>(this T[,,] array)
@@ -68,7 +67,7 @@ Shuffles the elements of the array.
 | array | The array to shuffle. |
 
 ---
-### Swap\<T>
+## Swap\<T>
     public static void Swap<T>(this T[] array, int a, int b) 
     public static void Swap<T>(this T[,] array, Vector2Int a, Vector2Int b) 
     public static void Swap<T>(this T[,] array, int ax, int ay, int bx, int by) 
@@ -95,7 +94,7 @@ Swaps two elements in the array.
 | bz | The third dimension index of the second element. |
 
 ---
-### Min\<T>
+## Min\<T>
     public static T Min<T>(this T[] array) where T : System.IComparable<T> 
     public static T Min<T>(this T[] array, int start, int end) where T : System.IComparable<T> 
     public static T Min<T>(this T[,] array) where T : System.IComparable<T> 
@@ -129,7 +128,7 @@ Finds the minimum element in an array.
 The minimum element in the array.
 
 ---
-### Max\<T>
+## Max\<T>
     public static T Max<T>(this T[] array) where T : System.IComparable<T> 
     public static T Max<T>(this T[] array, int start, int end) where T : System.IComparable<T> 
     public static T Max<T>(this T[,] array) where T : System.IComparable<T> 
